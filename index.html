@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>미니 타겟 게임</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: sans-serif;
+    background-color: #f5f5f5;
+  }
+
+  #gameBox {
+    width: 300px;
+    height: 300px;
+    background: white;
+    border: 3px solid black;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #target {
+    position: absolute;
+    font-size: 30px;
+    cursor: pointer;
+  }
+
+  #score {
+    margin-top: 20px;
+    font-size: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h2>🎯 미니 타겟 게임</h2>
+
+<div id="gameBox">
+  <div id="target">😎</div>
+</div>
+
+<div id="score">점수: 0</div>
+
+<script>
+  const target = document.getElementById("target");
+  const gameBox = document.getElementById("gameBox");
+  const scoreText = document.getElementById("score");
+
+  let score = 0;
+
+  function moveTarget() {
+    const maxX = gameBox.clientWidth - 40;
+    const maxY = gameBox.clientHeight - 40;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    target.style.left = x + "px";
+    target.style.top = y + "px";
+  }
+
+  target.addEventListener("click", () => {
+    score++;
+    scoreText.textContent = "점수: " + score;
+    moveTarget();
+  });
+
+  // 시작 위치
+  moveTarget();
+</script>
+
+</body>
+</html>
